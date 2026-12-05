@@ -29,10 +29,11 @@ export default function Ribbon() {
               <stop offset="100%" stopColor="#041612" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="ribbonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7dffc8" stopOpacity="0" />
-              <stop offset="35%" stopColor="#a8ffdc" stopOpacity="0.85" />
-              <stop offset="70%" stopColor="#7dffc8" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#7dffc8" stopOpacity="0" />
+              <stop offset="0%" stopColor="#83F5D0" stopOpacity="0" />
+              <stop offset="28%" stopColor="#83F5D0" stopOpacity="0.75" />
+              <stop offset="52%" stopColor="#FF3366" stopOpacity="0.55" />
+              <stop offset="78%" stopColor="#83F5D0" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#83F5D0" stopOpacity="0" />
             </linearGradient>
             <filter id="ribbonSoft" x="-15%" y="-40%" width="130%" height="180%">
               <feGaussianBlur stdDeviation="22" />
@@ -94,7 +95,7 @@ export default function Ribbon() {
                S 900 220, 1140 400
                S 1380 580, 1560 340"
             fill="none"
-            stroke="#7dffc8"
+            stroke="#83F5D0"
             strokeOpacity="0.22"
             strokeWidth="2"
           />
