@@ -1,12 +1,5 @@
-import { Monitor, Globe2, Activity, Fingerprint, Server, Smartphone } from 'lucide-react'
-
-const nodes = [
-  { id: 'endpoint', label: 'Windows endpoint', sub: 'Health · policy', icon: Monitor, x: 14, y: 28 },
-  { id: 'api', label: 'NetworkWise API', sub: 'Control plane', icon: Globe2, x: 50, y: 50, hub: true },
-  { id: 'console', label: 'Admin Console', sub: 'Operators', icon: Activity, x: 86, y: 28 },
-  { id: 'phone', label: 'Mobile app', sub: 'Approvals', icon: Smartphone, x: 22, y: 78 },
-  { id: 'gateway', label: 'Site Gateway', sub: 'Local installers', icon: Server, x: 78, y: 78 },
-]
+import { Monitor, Globe2, Activity, Fingerprint, Server } from 'lucide-react'
+import NetworkTopology from './NetworkTopology'
 
 const flows = [
   {
@@ -38,25 +31,17 @@ const flows = [
 export default function HowItWorks() {
   return (
     <section className="how-section" id="how">
-      <div className="how-stage reveal">
-        <div className="how-particles" aria-hidden="true">
-          <span /><span /><span /><span /><span /><span />
-        </div>
-        {nodes.map((node) => (
-          <div
-            key={node.id}
-            className={`how-node ${node.hub ? 'is-hub' : ''}`}
-            style={{ left: `${node.x}%`, top: `${node.y}%` }}
-          >
-            <span className="how-node-icon">
-              <node.icon size={16} />
-            </span>
-            <div>
-              <strong>{node.label}</strong>
-              <span>{node.sub}</span>
-            </div>
-          </div>
-        ))}
+      <div className="how-intro reveal">
+        <span className="label">How it works</span>
+        <h2>How the pieces connect</h2>
+        <p>
+          Endpoints, identity, gateways and the Admin Console orbit one control plane — telemetry in,
+          policy out, approvals when someone needs to decide.
+        </p>
+      </div>
+
+      <div className="how-topo-wrap reveal reveal-delay-1">
+        <NetworkTopology />
       </div>
 
       <div className="how-flows reveal reveal-delay-2">
