@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
 
 const links = [
+  { label: 'Overview', href: '#top', section: 'top' },
   { label: 'Product', href: '#ribbon', section: 'ribbon' },
   { label: 'Capabilities', href: '#capabilities', section: 'capabilities' },
   { label: 'How it works', href: '#how', section: 'how' },
@@ -37,7 +38,7 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const ids = ['ribbon', 'numbers', 'capabilities', 'how', 'experience', 'cta']
+    const ids = ['top', 'ribbon', 'numbers', 'capabilities', 'how', 'experience', 'cta']
     const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean)
     if (!nodes.length) return undefined
 

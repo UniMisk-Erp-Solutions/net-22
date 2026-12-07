@@ -16,12 +16,11 @@ const PANELS = [
     sub: 'Approvals · Face ID',
     tone: 'phone',
     x: 50,
-    y: 7,
+    y: 14,
     icon: Smartphone,
     lines: [
       { k: 'Sign-in request', v: 'Waiting' },
       { k: 'Authenticator', v: 'Face ID' },
-      { k: 'Person', v: 'Alex Chen' },
     ],
   },
   {
@@ -84,7 +83,7 @@ const PANELS = [
 
 const LEGEND = [
   { tone: 'mint', label: 'Telemetry in' },
-  { tone: 'pink', label: 'Policy and updates out' },
+  { tone: 'mint', label: 'Policy and updates out' },
   { tone: 'soft', label: 'Phone approval' },
 ]
 
@@ -255,7 +254,7 @@ function HubCanvas({ paused, reduced }) {
       ctx.clearRect(0, 0, w, h)
 
       const glow = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 1.35)
-      glow.addColorStop(0, 'rgba(255, 51, 102, 0.22)')
+      glow.addColorStop(0, 'rgba(131, 245, 208, 0.22)')
       glow.addColorStop(0.35, 'rgba(131, 245, 208, 0.1)')
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)')
       ctx.fillStyle = glow
@@ -282,7 +281,7 @@ function HubCanvas({ paused, reduced }) {
           if (z < 0.15) return
           const r = (1.2 + z * 1.8) * dpr
           ctx.globalAlpha = 0.35 + z * 0.45
-          ctx.fillStyle = z > 0.55 ? '#FF3366' : '#83F5D0'
+          ctx.fillStyle = z > 0.55 ? '#B6FFE8' : '#83F5D0'
           ctx.beginPath()
           ctx.arc(x, y, r, 0, Math.PI * 2)
           ctx.fill()
@@ -291,13 +290,13 @@ function HubCanvas({ paused, reduced }) {
       }
 
       drawMesh(mesh.shell, 'rgba(131, 245, 208, 0.28)', 0.7, 0.55)
-      drawMesh(mesh.ico, 'rgba(255, 51, 102, 0.55)', 1.1, 0.85)
+      drawMesh(mesh.ico, 'rgba(131, 245, 208, 0.55)', 1.1, 0.85)
 
       const coreR = scale * 0.22
       const coreGrad = ctx.createRadialGradient(cx - coreR * 0.3, cy - coreR * 0.35, 1, cx, cy, coreR)
-      coreGrad.addColorStop(0, '#ff8aa8')
-      coreGrad.addColorStop(0.45, '#FF3366')
-      coreGrad.addColorStop(1, '#6b1028')
+      coreGrad.addColorStop(0, '#b6ffe8')
+      coreGrad.addColorStop(0.45, '#83F5D0')
+      coreGrad.addColorStop(1, '#0a3d32')
       ctx.globalAlpha = 0.95
       ctx.fillStyle = coreGrad
       ctx.beginPath()
@@ -322,7 +321,7 @@ function HubCanvas({ paused, reduced }) {
 
       const pulse = isReduced || isPaused ? 1 : 1 + Math.sin(elapsed / 900) * 0.04
       drawRing(scale * 0.72 * pulse, scale * 0.26 * pulse, angleY * 0.4, 'rgba(131, 245, 208, 0.45)', 1.2)
-      drawRing(scale * 0.92 * pulse, scale * 0.34 * pulse, -angleY * 0.25, 'rgba(255, 51, 102, 0.35)', 1)
+      drawRing(scale * 0.92 * pulse, scale * 0.34 * pulse, -angleY * 0.25, 'rgba(131, 245, 208, 0.35)', 1)
       drawRing(scale * 1.08, scale * 0.4, angleY * 0.15 + 0.6, 'rgba(131, 245, 208, 0.18)', 0.8)
 
       if (!isReduced) {
@@ -334,8 +333,8 @@ function HubCanvas({ paused, reduced }) {
         const py = Math.sin(packetA) * pry
         const qx = px * Math.cos(rot) - py * Math.sin(rot)
         const qy = px * Math.sin(rot) + py * Math.cos(rot)
-        ctx.fillStyle = '#FF3366'
-        ctx.shadowColor = 'rgba(255, 51, 102, 0.8)'
+        ctx.fillStyle = '#83F5D0'
+        ctx.shadowColor = 'rgba(131, 245, 208, 0.8)'
         ctx.shadowBlur = 12 * dpr
         ctx.beginPath()
         ctx.arc(cx + qx, cy + qy, 3.2 * dpr, 0, Math.PI * 2)
@@ -418,7 +417,7 @@ export default function NetworkTopology() {
         {PANELS.map((panel, i) => {
           const midX = (panel.x + 50) / 2 + (panel.x < 50 ? 4 : -4)
           const midY = (panel.y + 50) / 2 - 4
-          const tone = i % 2 === 0 ? 'mint' : 'pink'
+          const tone = i % 2 === 0 ? 'mint' : 'soft'
           return (
             <g key={panel.id}>
               <path

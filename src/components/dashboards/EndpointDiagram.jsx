@@ -37,6 +37,17 @@ export default function EndpointDiagram() {
               y2={device.y}
             />
           ))}
+          {devices
+            .filter((d) => d.status !== 'offline')
+            .map((device, i) => (
+              <circle
+                key={`pkt-${device.id}`}
+                className="nx-packet"
+                r="1.15"
+                data-packet-for={device.id}
+                style={{ '--packet-delay': `${i * 0.45}s` }}
+              />
+            ))}
         </svg>
 
         <div className="endpoint-hub">

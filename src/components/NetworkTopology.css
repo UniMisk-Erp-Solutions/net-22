@@ -1,6 +1,5 @@
 /* ========== Network topology visualization ========== */
 .nw-topo {
-  --topo-pink: #ff3366;
   --topo-mint: #83f5d0;
   position: relative;
   width: min(100% - 24px, 1180px);
@@ -11,7 +10,7 @@
   isolation: isolate;
   border: 1px solid rgba(var(--mint-rgb), 0.12);
   background:
-    radial-gradient(ellipse 55% 48% at 50% 46%, rgba(var(--accent-rgb), 0.08), transparent 62%),
+    radial-gradient(ellipse 55% 48% at 50% 46%, rgba(var(--mint-rgb), 0.08), transparent 62%),
     radial-gradient(ellipse 70% 60% at 50% 52%, rgba(11, 33, 26, 0.85), transparent 72%),
     linear-gradient(180deg, #04110d 0%, #030807 55%, #020504 100%);
   box-shadow:
@@ -24,7 +23,7 @@
   inset: -10%;
   background:
     radial-gradient(circle at 50% 48%, rgba(var(--mint-rgb), 0.07), transparent 42%),
-    radial-gradient(circle at 22% 30%, rgba(var(--accent-rgb), 0.05), transparent 30%);
+    radial-gradient(circle at 22% 30%, rgba(var(--mint-rgb), 0.05), transparent 30%);
   pointer-events: none;
   z-index: 0;
 }
@@ -97,11 +96,6 @@
   box-shadow: 0 0 10px rgba(131, 245, 208, 0.55);
 }
 
-.nw-topo-legend-dot.is-pink {
-  background: var(--topo-pink);
-  box-shadow: 0 0 10px rgba(255, 51, 102, 0.55);
-}
-
 .nw-topo-legend-dot.is-soft {
   background: #f2f7f5;
   box-shadow: 0 0 8px rgba(242, 247, 245, 0.35);
@@ -129,8 +123,8 @@
   stroke: rgba(131, 245, 208, 0.42);
 }
 
-.nw-topo-link-pink {
-  stroke: rgba(255, 51, 102, 0.4);
+.nw-topo-link-soft {
+  stroke: rgba(242, 247, 245, 0.35);
 }
 
 .nw-topo-packet {
@@ -138,9 +132,9 @@
   filter: drop-shadow(0 0 3px rgba(131, 245, 208, 0.8));
 }
 
-.nw-topo-packet-pink {
-  fill: var(--topo-pink);
-  filter: drop-shadow(0 0 3px rgba(255, 51, 102, 0.85));
+.nw-topo-packet-soft {
+  fill: #f2f7f5;
+  filter: drop-shadow(0 0 3px rgba(242, 247, 245, 0.55));
 }
 
 @keyframes nwLinkFlow {
@@ -181,7 +175,7 @@
 .nw-topo-hub-pulse-b {
   width: 92%;
   height: 92%;
-  border-color: rgba(255, 51, 102, 0.16);
+  border-color: rgba(131, 245, 208, 0.16);
   animation-delay: -1.8s;
   animation-duration: 6.2s;
 }
@@ -219,7 +213,7 @@
 }
 
 .nw-topo-hub-label svg {
-  color: var(--topo-pink);
+  color: var(--topo-mint);
 }
 
 .nw-topo-panel {
@@ -241,8 +235,23 @@
 }
 
 .nw-topo-panel-phone {
-  width: min(168px, 28vw);
+  width: min(148px, 24vw);
+  padding: 9px 10px;
+  border-radius: 14px;
   animation-delay: -1.2s;
+}
+
+.nw-topo-panel-phone strong {
+  font-size: 0.78rem;
+}
+
+.nw-topo-panel-phone header span:last-child {
+  font-size: 0.62rem;
+}
+
+.nw-topo-panel-phone li {
+  font-size: 0.68rem;
+  padding: 3px 0;
 }
 
 .nw-topo-panel-desktop {
@@ -287,9 +296,9 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: var(--topo-pink);
-  background: rgba(var(--accent-rgb), 0.12);
-  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  color: var(--topo-mint);
+  background: rgba(var(--mint-rgb), 0.12);
+  border: 1px solid rgba(var(--mint-rgb), 0.22);
 }
 
 .nw-topo-panel-gateway .nw-topo-panel-icon,
@@ -343,7 +352,7 @@
 
 .nw-topo-panel-security li em,
 .nw-topo-panel-phone li em:last-child {
-  color: var(--topo-pink);
+  color: var(--topo-mint);
 }
 
 .nw-topo-panel-desktop li:first-child em,
@@ -410,13 +419,13 @@
 
 .nw-topo-pause:hover {
   color: var(--text);
-  border-color: rgba(var(--accent-rgb), 0.35);
-  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--mint-rgb), 0.35);
+  background: rgba(var(--mint-rgb), 0.08);
 }
 
 .nw-topo-pause-icon {
   font-size: 0.62rem;
-  color: var(--topo-pink);
+  color: var(--topo-mint);
   width: 1.1em;
   text-align: center;
 }

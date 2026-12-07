@@ -30,9 +30,8 @@ export default function Ribbon() {
             </linearGradient>
             <linearGradient id="ribbonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#83F5D0" stopOpacity="0" />
-              <stop offset="28%" stopColor="#83F5D0" stopOpacity="0.75" />
-              <stop offset="52%" stopColor="#FF3366" stopOpacity="0.55" />
-              <stop offset="78%" stopColor="#83F5D0" stopOpacity="0.5" />
+              <stop offset="35%" stopColor="#B6FFE8" stopOpacity="0.85" />
+              <stop offset="70%" stopColor="#83F5D0" stopOpacity="0.55" />
               <stop offset="100%" stopColor="#83F5D0" stopOpacity="0" />
             </linearGradient>
             <filter id="ribbonSoft" x="-15%" y="-40%" width="130%" height="180%">
@@ -99,6 +98,17 @@ export default function Ribbon() {
             strokeOpacity="0.22"
             strokeWidth="2"
           />
+
+          {[0, 1, 2].map((i) => (
+            <circle key={i} className="nx-packet nx-packet-ribbon" r="4.5" data-ribbon-packet={i}>
+              <animateMotion
+                dur={`${5.2 + i * 1.1}s`}
+                begin={`${i * 1.4}s`}
+                repeatCount="indefinite"
+                path="M-40 480 C 200 300, 360 600, 600 420 S 900 220, 1140 400 S 1380 580, 1560 340"
+              />
+            </circle>
+          ))}
         </svg>
 
         <div className="ribbon-float ribbon-float-main reveal">

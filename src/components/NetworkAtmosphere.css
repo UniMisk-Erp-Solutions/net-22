@@ -1,0 +1,31 @@
+.nx-atmosphere {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.app {
+  position: relative;
+}
+
+.app > *:not(.nx-atmosphere) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-atmosphere {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .nx-atmosphere {
+    opacity: 0.28;
+  }
+}

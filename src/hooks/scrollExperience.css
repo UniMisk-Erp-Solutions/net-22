@@ -1,0 +1,489 @@
+/* Cinematic scroll experience — complements existing section styles */
+
+.hero-alive .hero-title-accent {
+  background-size: 200% 100%;
+  animation: nxAccentShine 7s ease-in-out infinite;
+}
+
+@keyframes nxAccentShine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.58;
+  will-change: transform;
+}
+
+.hero-net-ring {
+  fill: none;
+  stroke: rgba(131, 245, 208, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 6 10;
+}
+
+.hero-net-ring-b {
+  stroke: rgba(131, 245, 208, 0.08);
+  stroke-dasharray: 3 12;
+}
+
+.hero-alive .hero-net-ring {
+  animation: nxRingDash 28s linear infinite;
+}
+
+.hero-alive .hero-net-ring-b {
+  animation: nxRingDash 38s linear infinite reverse;
+}
+
+@keyframes nxRingDash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.hero-net-line {
+  fill: none;
+  stroke: rgba(131, 245, 208, 0.3);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.hero-alive .hero-net-line {
+  filter: drop-shadow(0 0 3px rgba(131, 245, 208, 0.25));
+}
+
+.hero-net-node {
+  fill: #83f5d0;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-alive .hero-net-node {
+  animation: nxNodePulse 3.6s ease-in-out infinite;
+}
+
+.hero-alive .hero-net-node:nth-child(odd) {
+  animation-delay: -1.2s;
+}
+
+.hero-alive .hero-net-node-core {
+  animation: nxCorePulse 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(131, 245, 208, 0.85));
+}
+
+@keyframes nxNodePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nxCorePulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.hero-spark-4 {
+  right: 28%;
+  bottom: 28%;
+  animation-delay: -2.4s;
+  width: 4px;
+  height: 4px;
+}
+
+.hero-spark-5 {
+  left: 32%;
+  top: 22%;
+  animation-delay: -4.1s;
+  width: 5px;
+  height: 5px;
+}
+
+.hero-orbit {
+  will-change: transform;
+}
+
+.hero-center {
+  z-index: 2;
+}
+
+/* —— Micro-interactions —— */
+.btn {
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(131, 245, 208, 0.32);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(131, 245, 208, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.hero-actions .btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(131, 245, 208, 0.28);
+}
+
+a.site-nav-link,
+.site-nav a {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.stat-card,
+.action-row,
+.step-card,
+.exp-lead-card,
+.cap-block {
+  transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.stat-card:hover,
+.action-row:hover,
+.step-card:hover {
+  transform: translateY(-3px);
+}
+
+.exp-lead-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* —— Diagram alive states —— */
+.cap-ambient-pulse path {
+  fill: none;
+  stroke: rgba(131, 245, 208, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+}
+
+.endpoint-link,
+.nw-topo-link {
+  transition: none;
+}
+
+.nx-diagram-alive .endpoint-hub,
+.nx-diagram-alive .nw-topo-hub {
+  animation: nxHubLock 2.8s ease-in-out infinite;
+}
+
+.nx-diagram-alive .endpoint-node-dot {
+  animation: nxDotBlink 2.4s ease-in-out infinite;
+}
+
+.nx-diagram-alive .endpoint-node:nth-child(2n) .endpoint-node-dot {
+  animation-delay: -0.8s;
+}
+
+.nx-diagram-alive .endpoint-node:nth-child(3n) .endpoint-node-dot {
+  animation-delay: -1.5s;
+}
+
+@keyframes nxHubLock {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(131, 245, 208, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(131, 245, 208, 0.35));
+  }
+}
+
+@keyframes nxDotBlink {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(131, 245, 208, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(131, 245, 208, 0.7);
+  }
+}
+
+.endpoint-node.is-on .endpoint-node-dot,
+.endpoint-diagram .endpoint-node-dot {
+  box-shadow: 0 0 12px rgba(131, 245, 208, 0.45);
+}
+
+.step-chain-line {
+  transform-origin: left center;
+}
+
+.step-chain-down .step-chain-line {
+  transform-origin: top center;
+}
+
+/* Floating layers after reveal */
+.nx-float-alive .exp-floater {
+  animation: nxFloaterDrift 5.5s ease-in-out infinite;
+}
+
+.nx-float-alive .exp-floater:nth-child(2) {
+  animation-delay: -1.4s;
+}
+
+.nx-float-alive .exp-floater:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+.nx-float-alive .exp-floater:nth-child(4) {
+  animation-delay: -3.5s;
+}
+
+@keyframes nxFloaterDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.nx-ribbon-alive .ribbon-float-main {
+  animation: nxRibbonSettle 6s ease-in-out infinite;
+}
+
+@keyframes nxRibbonSettle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.4deg);
+  }
+}
+
+.numbers-rule {
+  transform-origin: left center;
+}
+
+.ribbon-float-main {
+  transform-style: preserve-3d;
+}
+
+.ribbon-stage,
+.signin-steps,
+.experience-collage {
+  perspective: 1200px;
+}
+
+.final-cta-rings span {
+  animation: nxCtaRing 8s ease-in-out infinite;
+}
+
+.final-cta-rings span:nth-child(2) {
+  animation-delay: -2.5s;
+}
+
+.nx-cta-alive .final-cta-spotlight {
+  animation: nxCtaBreath 7s ease-in-out infinite;
+}
+
+@keyframes nxCtaRing {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes nxCtaBreath {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+/* Marquee energy */
+.marquee-section.nx-marquee-alive .marquee-row {
+  filter: saturate(1.05);
+}
+
+/* —— Data packets (hero-style flow) —— */
+.nx-packet {
+  fill: #83f5d0;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(131, 245, 208, 0.9));
+  pointer-events: none;
+}
+
+.nx-packet-ribbon {
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(131, 245, 208, 0.95));
+}
+
+.nx-diagram-alive .nx-packet,
+.nx-ribbon-alive .nx-packet-ribbon {
+  opacity: 0.9;
+}
+
+/* —— Section ambience matching hero rings —— */
+#ribbon,
+#capabilities,
+#how,
+#experience,
+#cta {
+  position: relative;
+  isolation: isolate;
+}
+
+#ribbon::before,
+#capabilities::before,
+#how::before,
+#experience::before,
+#cta::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 680px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(131, 245, 208, 0.1);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+
+#ribbon::after,
+#capabilities::after,
+#how::after,
+#experience::after,
+#cta::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(48vw, 460px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(131, 245, 208, 0.07);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+
+.nx-section-alive::before,
+.nx-section-alive::after {
+  opacity: 1;
+  animation: nxSectionRing 32s linear infinite;
+}
+
+.nx-section-alive::after {
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+
+@keyframes nxSectionRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#ribbon > :not([class*="glow"]):not([class*="spotlight"]):not([class*="rings"]):not([class*="aura"]):not([class*="lines"]),
+#capabilities > :not([class*="glow"]):not([class*="spotlight"]):not([class*="rings"]):not([class*="aura"]):not([class*="lines"]),
+#how > :not([class*="glow"]):not([class*="spotlight"]):not([class*="rings"]):not([class*="aura"]):not([class*="lines"]),
+#experience > :not([class*="glow"]):not([class*="spotlight"]):not([class*="rings"]):not([class*="aura"]):not([class*="lines"]),
+#cta > :not([class*="glow"]):not([class*="spotlight"]):not([class*="rings"]):not([class*="aura"]):not([class*="lines"]) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pointer-tilt stages */
+.endpoint-canvas,
+.nw-topo,
+.ribbon-float-main,
+.experience-collage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-alive .hero-title-accent,
+  .hero-alive .hero-net-ring,
+  .hero-alive .hero-net-ring-b,
+  .hero-alive .hero-net-node,
+  .hero-alive .hero-net-node-core,
+  .final-cta-rings span,
+  .nx-cta-alive .final-cta-spotlight,
+  .nx-diagram-alive .endpoint-hub,
+  .nx-diagram-alive .nw-topo-hub,
+  .nx-diagram-alive .endpoint-node-dot,
+  .nx-float-alive .exp-floater,
+  .nx-ribbon-alive .ribbon-float-main,
+  .nx-section-alive::before,
+  .nx-section-alive::after {
+    animation: none !important;
+  }
+
+  .nx-packet,
+  .nx-packet-ribbon {
+    display: none !important;
+  }
+
+  .nx-reduced .hero-net-line,
+  .nx-reduced .endpoint-link,
+  .nx-reduced .nw-topo-link,
+  .nx-reduced .cap-ambient-pulse path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .stat-card:hover,
+  .action-row:hover,
+  .step-card:hover,
+  .exp-lead-card:hover {
+    transform: none;
+  }
+}

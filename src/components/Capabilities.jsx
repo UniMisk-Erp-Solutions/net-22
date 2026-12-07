@@ -1,8 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import EndpointDiagram from './dashboards/EndpointDiagram'
 import SignInSteps from './dashboards/SignInSteps'
-import UpdatesPanel from './dashboards/UpdatesPanel'
-import GatewayDiagram from './dashboards/GatewayDiagram'
 
 const capabilities = [
   {
@@ -18,23 +16,11 @@ const capabilities = [
     visual: 'steps',
     layout: 'cap-visual-only',
   },
-  {
-    id: 'updates',
-    visual: 'updates',
-    layout: 'cap-half',
-  },
-  {
-    id: 'gateway',
-    visual: 'gateway',
-    layout: 'cap-half',
-  },
 ]
 
 function Visual({ type }) {
   if (type === 'endpoint') return <EndpointDiagram />
   if (type === 'steps') return <SignInSteps />
-  if (type === 'updates') return <UpdatesPanel />
-  if (type === 'gateway') return <GatewayDiagram />
   return null
 }
 
