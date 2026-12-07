@@ -275,17 +275,7 @@ a.site-nav-link,
 }
 
 .nx-ribbon-alive .ribbon-float-main {
-  animation: nxRibbonSettle 6s ease-in-out infinite;
-}
-
-@keyframes nxRibbonSettle {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(-0.4deg);
-  }
+  animation: none;
 }
 
 .numbers-rule {

@@ -191,18 +191,7 @@ function initScrollExperience() {
       'top 22%',
       0.9,
     )
-    scrub('.ribbon-float-main', { y: 64, opacity: 0, rotateX: 8 }, { y: 0, opacity: 1, rotateX: 0 }, '.ribbon-stage', 'top 92%', 'top 40%', 0.85)
-    scrub('#ribbon .stat-card', { y: 24, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, stagger: 0.07 }, '#ribbon .stat-grid', 'top 92%', 'top 50%', 0.7)
-    scrub('#ribbon .action-row', { x: 22, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08 }, '#ribbon .action-list', 'top 95%', 'top 55%', 0.7)
-    scrub(
-      '#ribbon .mock-window',
-      { boxShadow: '0 0 0 rgba(131,245,208,0)', y: 20 },
-      { boxShadow: '0 0 56px rgba(131,245,208,0.14)', y: 0 },
-      '#ribbon .mock-window',
-      'top 90%',
-      'top 45%',
-      0.8,
-    )
+    /* Console stays static + sticky — no scrub / float motion */
     scrub('.ribbon-intro', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, ribbon, 'top 90%', 'top 60%', 0.65)
   }
 
@@ -410,7 +399,6 @@ export function useScrollExperience() {
     cleanups.push(bindHeroPointerParallax())
     cleanups.push(bindStageParallax('.endpoint-canvas', 12))
     cleanups.push(bindStageParallax('.nw-topo', 10))
-    cleanups.push(bindStageParallax('.ribbon-float-main', 8))
     cleanups.push(bindStageParallax('.experience-collage', 9))
 
     const refresh = () => ScrollTrigger.refresh()

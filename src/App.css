@@ -500,8 +500,9 @@
 .numbers-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(20px, 4vw, 64px);
+  /* Equal halves — copy starts (odd) / ends (even) share the center spine */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
   align-items: end;
   padding: 40px 0;
 }
@@ -510,6 +511,11 @@
   display: flex;
   align-items: baseline;
   gap: 4px;
+  justify-content: flex-start; /* odd rows: number stays on the outer left */
+}
+
+.numbers-copy {
+  max-width: 34ch;
 }
 
 .numbers-value strong {
@@ -545,7 +551,6 @@
   color: var(--text-secondary);
   font-weight: 400;
   line-height: 1.6;
-  max-width: 34ch;
 }
 
 .numbers-rule {
@@ -561,10 +566,7 @@
   display: none;
 }
 
-.numbers-row:nth-child(even) {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-}
-
+/* Even rows: copy ends on the center spine; number stays on the outer right */
 .numbers-row:nth-child(even) .numbers-value {
   order: 2;
   justify-content: flex-end;
@@ -572,11 +574,8 @@
 
 .numbers-row:nth-child(even) .numbers-copy {
   order: 1;
+  justify-self: end;
   text-align: right;
-}
-
-.numbers-row:nth-child(even) .numbers-copy p {
-  margin-left: auto;
 }
 
 /* ========== Ribbon — flowing green product ========== */
@@ -597,9 +596,12 @@
 .ribbon-band {
   position: relative;
   z-index: 1;
-  min-height: clamp(560px, 62vw, 720px);
-  padding: 0;
+  min-height: clamp(720px, 88vh, 980px);
+  padding: 36px 0 72px;
   overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .ribbon-glow {
@@ -649,20 +651,18 @@
 }
 
 .ribbon-stage {
-  position: absolute;
-  left: 50%;
-  /* Crest peak sits ~36% in the SVG; sit the console on that mass */
-  top: 40%;
+  position: sticky;
+  top: 88px;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: min(100% - 24px, 1280px);
-  margin: 0;
+  margin: 48px auto 0;
   min-height: 0;
   isolation: isolate;
   padding: 0;
-  transform: translate(-50%, -42%);
+  transform: none;
 }
 
 .ribbon-wave {
@@ -712,14 +712,8 @@
   width: min(92%, 900px);
   margin-inline: auto;
   z-index: 5;
-}
-
-.ribbon-float-main.reveal {
-  transform: translateY(18px);
-}
-
-.ribbon-float-main.reveal.visible {
-  transform: translateY(0);
+  opacity: 1;
+  transform: none;
 }
 
 .ribbon-glass {
@@ -3460,8 +3454,9 @@
   }
 
   .ribbon-stage {
-    top: 42%;
+    top: 76px;
     width: min(100% - 20px, 1280px);
+    margin-top: 28px;
   }
 
   .ribbon-wave {
@@ -3469,8 +3464,8 @@
   }
 
   .ribbon-band {
-    min-height: clamp(480px, 78vw, 600px);
-    padding: 0;
+    min-height: clamp(560px, 90vh, 760px);
+    padding: 24px 0 48px;
   }
 
   .experience-board {
@@ -3492,11 +3487,12 @@
   .numbers-row:nth-child(even) .numbers-copy {
     order: initial;
     justify-content: flex-start;
+    justify-self: start;
     text-align: left;
   }
 
-  .numbers-row:nth-child(even) .numbers-copy p {
-    margin-left: 0;
+  .numbers-value {
+    justify-content: flex-start;
   }
 
 }

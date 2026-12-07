@@ -1,6 +1,6 @@
 const stats = [
   { value: 87, suffix: '/94', label: 'people protected', detail: 'Identity coverage across managed PCs' },
-  { value: 142, suffix: '', label: 'authenticators', detail: 'Phones, passkeys and recovery methods' },
+  { value: 142, suffix: '', label: 'authenticators', detail: 'Passkeys and recovery methods' },
   { value: 124, suffix: '', label: 'managed devices', detail: '128 enrolled · 6 need attention' },
   { value: 3, suffix: '', label: 'sites reporting', detail: 'Ahmedabad · Surat · Remote' },
 ]
