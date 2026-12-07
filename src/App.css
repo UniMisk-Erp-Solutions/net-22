@@ -2287,7 +2287,8 @@
 
 .exp-device-id {
   text-align: center;
-  transform: translateZ(12px);
+  margin-top: -28px;
+  transform: translate3d(0, -18px, 12px);
   display: grid;
   gap: 8px;
   justify-items: center;
