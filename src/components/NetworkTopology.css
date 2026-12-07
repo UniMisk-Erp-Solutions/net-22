@@ -431,28 +431,29 @@
 
 @media (max-width: 900px) {
   .nw-topo {
-    min-height: 640px;
+    min-height: 0;
+    width: min(100% - 20px, 1180px);
     border-radius: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 12px 18px;
+    align-items: start;
   }
 
-  .nw-topo-hub {
-    width: min(58vw, 280px);
-    height: min(58vw, 280px);
-    top: 44%;
-  }
-
-  .nw-topo-panel {
-    width: min(168px, 40vw);
-    padding: 9px 10px;
-  }
-
-  .nw-topo-panel ul {
+  .nw-topo-atmosphere,
+  .nw-topo-floor,
+  .nw-topo-links,
+  .nw-topo-floaters {
     display: none;
   }
 
   .nw-topo-legend {
-    top: 12px;
-    left: 12px;
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    width: fit-content;
+    max-width: 100%;
     padding: 10px 12px;
     gap: 6px;
   }
@@ -460,51 +461,67 @@
   .nw-topo-legend-row {
     font-size: 0.6rem;
   }
-}
 
-@media (max-width: 640px) {
-  .nw-topo {
-    min-height: 560px;
-    width: calc(100% - 16px);
+  .nw-topo-hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    grid-column: 1 / -1;
+    width: min(58vw, 260px);
+    height: min(58vw, 260px);
+    margin: 4px auto 8px;
   }
 
-  .nw-topo-panel-phone {
-    top: 10% !important;
+  .nw-topo-hub-label {
+    bottom: 2%;
   }
 
-  .nw-topo-panel-desktop {
-    left: 16% !important;
-    top: 34% !important;
+  .nw-topo-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none;
+    animation: none;
+    padding: 10px;
   }
 
-  .nw-topo-panel-gateway {
-    left: 84% !important;
-    top: 34% !important;
-  }
-
-  .nw-topo-panel-security {
-    left: 24% !important;
-    top: 78% !important;
-  }
-
-  .nw-topo-panel-console {
-    left: 78% !important;
-    top: 78% !important;
+  .nw-topo-panel ul {
+    display: grid;
   }
 
   .nw-topo-panel header span:last-child {
-    display: none;
+    display: block;
   }
 
   .nw-topo-pause {
-    right: 10px;
-    bottom: 10px;
-    padding: 7px 10px;
-    font-size: 0.66rem;
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 4px;
+    padding: 8px 12px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nw-topo {
+    grid-template-columns: 1fr;
+    width: calc(100% - 16px);
+    padding: 12px 10px 16px;
+    gap: 8px;
   }
 
-  .nw-topo-floor {
-    opacity: 0.45;
+  .nw-topo-hub {
+    width: min(70vw, 220px);
+    height: min(70vw, 220px);
+  }
+
+  .nw-topo-panel li {
+    font-size: 0.64rem;
   }
 }
 

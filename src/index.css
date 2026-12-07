@@ -81,6 +81,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .app {
@@ -532,16 +534,46 @@ button.mock-nav-item:focus-visible {
 
   .mock-sidebar[role='tablist'] {
     width: 100%;
+    max-width: 100%;
     flex-direction: row;
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border-right: none;
     border-bottom: 1px solid var(--border);
     scrollbar-width: none;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .mock-sidebar[role='tablist']::-webkit-scrollbar {
+    display: none;
   }
 
   .mock-sidebar[role='tablist'] .mock-nav-item {
     white-space: nowrap;
     flex: 0 0 auto;
+    max-width: none;
+    padding: 8px 12px;
+    font-size: 0.74rem;
+  }
+
+  .mock-main {
+    padding: 14px;
+  }
+
+  .attention-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 12px 18px;
   }
 }
