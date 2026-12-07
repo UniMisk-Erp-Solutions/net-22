@@ -11,8 +11,6 @@ function HeroNetwork() {
         </radialGradient>
       </defs>
       <circle className="hero-net-glow" cx="600" cy="360" r="280" fill="url(#heroNetGlow)" />
-      <circle className="hero-net-ring" cx="600" cy="360" r="210" />
-      <circle className="hero-net-ring hero-net-ring-b" cx="600" cy="360" r="150" />
 
       <line className="hero-net-line" x1="120" y1="160" x2="340" y2="280" />
       <line className="hero-net-line" x1="340" y1="280" x2="560" y2="210" />
@@ -51,8 +49,6 @@ export default function Hero() {
       <div className="hero-vignette" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-orbit" aria-hidden="true">
-        <span className="hero-ring hero-ring-a" />
-        <span className="hero-ring hero-ring-b" />
         <span className="hero-spark hero-spark-1" />
         <span className="hero-spark hero-spark-2" />
         <span className="hero-spark hero-spark-3" />

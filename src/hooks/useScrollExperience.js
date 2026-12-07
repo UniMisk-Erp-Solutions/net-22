@@ -157,7 +157,6 @@ function initScrollExperience() {
       )
       .fromTo('.hero-net-node', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, stagger: 0.04, duration: 0.4 }, 0.4)
       .fromTo('.hero-net-glow', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7 }, 0.25)
-      .fromTo('.hero-net-ring', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, stagger: 0.08, duration: 0.6 }, 0.3)
 
     /* Scroll parallax layers */
     scrub('.hero-net', { yPercent: 0 }, { yPercent: 14 }, hero, 'top top', 'bottom top', 0.55)
