@@ -28,8 +28,10 @@ export default function App() {
         <Capabilities />
         <HowItWorks />
         <Experience />
-        <Numbers />
-        <FinalCTA />
+        <div className="outro-merge">
+          <Numbers />
+          <FinalCTA />
+        </div>
       </main>
       <Footer />
     </div>

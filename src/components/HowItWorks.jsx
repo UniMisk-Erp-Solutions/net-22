@@ -31,16 +31,11 @@ const flows = [
 export default function HowItWorks() {
   return (
     <section className="how-section" id="how">
-      <div className="how-intro reveal">
-        <span className="label">How it works</span>
-        <h2>How the pieces connect</h2>
-        <p>
-          Endpoints, identity, gateways and the Admin Console orbit one control plane — telemetry in,
-          policy out, approvals when someone needs to decide.
-        </p>
-      </div>
-
       <div className="how-topo-wrap reveal reveal-delay-1">
+        <div className="how-intro">
+          <span className="label">How it works</span>
+          <h2>How the pieces connect</h2>
+        </div>
         <NetworkTopology />
       </div>
 

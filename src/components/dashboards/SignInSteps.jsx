@@ -7,7 +7,7 @@ const steps = [
     label: 'Request',
     title: 'The PC asks',
     text: 'Windows sign-in creates a\nrequest for the person.',
-    links: ['right', 'down'],
+    links: ['zig-down'],
   },
   {
     icon: Globe2,
@@ -15,7 +15,7 @@ const steps = [
     label: 'Route',
     title: 'NetworkWise routes it',
     text: 'Sent to their authenticators — phone, passkey, or code.',
-    links: ['down'],
+    links: ['zig-up'],
   },
   {
     icon: Fingerprint,
@@ -23,7 +23,7 @@ const steps = [
     label: 'Approve',
     title: 'The person approves',
     text: 'Face ID, fingerprint, or passkey — checked on the server.',
-    links: ['right'],
+    links: ['zig-down'],
   },
   {
     icon: ShieldCheck,

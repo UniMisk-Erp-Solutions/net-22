@@ -382,19 +382,17 @@ function PanelCard({ panel }) {
 
 export default function NetworkTopology() {
   const reduced = usePrefersReducedMotion()
-  const [paused, setPaused] = useState(false)
-  const effectivePaused = paused || reduced
   const linksRef = useRef(null)
 
   useEffect(() => {
     const svg = linksRef.current
     if (!svg) return
-    if (effectivePaused) svg.pauseAnimations()
+    if (reduced) svg.pauseAnimations()
     else svg.unpauseAnimations()
-  }, [effectivePaused])
+  }, [reduced])
 
   return (
-    <div className={`nw-topo ${effectivePaused ? 'is-paused' : ''}`} aria-label="NetworkWise ecosystem visualization">
+    <div className={`nw-topo ${reduced ? 'is-paused' : ''}`} aria-label="NetworkWise ecosystem visualization">
       <div className="nw-topo-atmosphere" aria-hidden="true" />
       <div className="nw-topo-floor" aria-hidden="true" />
 
@@ -444,7 +442,7 @@ export default function NetworkTopology() {
       <div className="nw-topo-hub">
         <div className="nw-topo-hub-pulse" aria-hidden="true" />
         <div className="nw-topo-hub-pulse nw-topo-hub-pulse-b" aria-hidden="true" />
-        <HubCanvas paused={effectivePaused} reduced={reduced} />
+        <HubCanvas paused={reduced} reduced={reduced} />
         <div className="nw-topo-hub-label">
           <Fingerprint size={12} />
           <span>NetworkWise</span>
@@ -460,20 +458,6 @@ export default function NetworkTopology() {
           <span key={i} className={`nw-topo-floater nw-topo-floater-${i}`} />
         ))}
       </div>
-
-      {!reduced ? (
-        <button
-          type="button"
-          className="nw-topo-pause"
-          onClick={() => setPaused((v) => !v)}
-          aria-pressed={paused}
-        >
-          <span className="nw-topo-pause-icon" aria-hidden="true">
-            {paused ? '▶' : '❚❚'}
-          </span>
-          {paused ? 'Play animation' : 'Pause animation'}
-        </button>
-      ) : null}
     </div>
   )
 }

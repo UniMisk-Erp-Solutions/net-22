@@ -356,13 +356,13 @@ function initScrollExperience() {
   const cta = document.querySelector('#cta')
   if (cta) {
     aliveWhileInView(cta, 'nx-cta-alive', 'top 85%', 'bottom 10%')
-    scrub('.final-cta-spotlight', { opacity: 0.12, scale: 0.82 }, { opacity: 1, scale: 1 }, cta, 'top 92%', 'top 38%', 0.85)
-    scrub('.final-cta-rings span', { scale: 0.88, opacity: 0.1 }, { scale: 1, opacity: 0.45, stagger: 0.08 }, cta, 'top 90%', 'top 42%', 0.8)
+    scrub('.final-cta-spotlight', { opacity: 0.06, scale: 0.9 }, { opacity: 0.45, scale: 1 }, cta, 'top 92%', 'top 38%', 0.85)
+    scrub('.final-cta-rings span', { scale: 0.92, opacity: 0.04 }, { scale: 1, opacity: 0.18, stagger: 0.08 }, cta, 'top 90%', 'top 42%', 0.8)
     scrub('.final-cta-inner > *', { y: 28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.09 }, cta, 'top 88%', 'top 42%', 0.8)
   }
 
   /* —— Site-wide living-network language —— */
-  ;['#ribbon', '#capabilities', '#how', '#experience', '#cta'].forEach((sel) => {
+  ;['#ribbon', '#capabilities', '#how', '#experience'].forEach((sel) => {
     aliveWhileInView(document.querySelector(sel), 'nx-section-alive', 'top 88%', 'bottom 12%')
   })
   animateLinePackets('.endpoint-link:not(.endpoint-link-offline)', '.endpoint-links .nx-packet')

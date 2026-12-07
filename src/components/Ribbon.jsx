@@ -3,8 +3,6 @@ import AttentionDashboard from './dashboards/AttentionDashboard'
 export default function Ribbon() {
   return (
     <section className="ribbon-section" id="ribbon">
-      <div className="ribbon-glow" aria-hidden="true" />
-
       <div className="ribbon-intro reveal">
         <span className="label">Product</span>
         <h2>
@@ -16,86 +14,89 @@ export default function Ribbon() {
         </p>
       </div>
 
-      <div className="ribbon-stage">
-        <svg className="ribbon-wave" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+      <div className="ribbon-band">
+        <div className="ribbon-glow" aria-hidden="true" />
+
+        <svg className="ribbon-wave" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="ribbonFill" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#041612" stopOpacity="0" />
-              <stop offset="14%" stopColor="#0f4a3c" stopOpacity="0.95" />
-              <stop offset="38%" stopColor="#2cc99a" stopOpacity="1" />
-              <stop offset="52%" stopColor="#9dffd8" stopOpacity="0.98" />
-              <stop offset="68%" stopColor="#1fa87a" stopOpacity="0.95" />
-              <stop offset="88%" stopColor="#0d3d32" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#041612" stopOpacity="0" />
+              <stop offset="0%" stopColor="#0a3d32" stopOpacity="0.88" />
+              <stop offset="22%" stopColor="#1fa87a" stopOpacity="0.95" />
+              <stop offset="48%" stopColor="#9dffd8" stopOpacity="1" />
+              <stop offset="62%" stopColor="#2cc99a" stopOpacity="0.98" />
+              <stop offset="82%" stopColor="#0f4a3c" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#08352c" stopOpacity="0.88" />
             </linearGradient>
             <linearGradient id="ribbonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#83F5D0" stopOpacity="0" />
-              <stop offset="35%" stopColor="#B6FFE8" stopOpacity="0.85" />
-              <stop offset="70%" stopColor="#83F5D0" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#83F5D0" stopOpacity="0" />
+              <stop offset="0%" stopColor="#83F5D0" stopOpacity="0.45" />
+              <stop offset="42%" stopColor="#B6FFE8" stopOpacity="0.95" />
+              <stop offset="58%" stopColor="#E8FFF6" stopOpacity="1" />
+              <stop offset="78%" stopColor="#83F5D0" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#83F5D0" stopOpacity="0.4" />
             </linearGradient>
-            <filter id="ribbonSoft" x="-15%" y="-40%" width="130%" height="180%">
-              <feGaussianBlur stdDeviation="22" />
+            <filter id="ribbonSoft" x="-8%" y="-40%" width="116%" height="180%">
+              <feGaussianBlur stdDeviation="26" />
             </filter>
-            <filter id="ribbonBloom" x="-10%" y="-30%" width="120%" height="160%">
-              <feGaussianBlur stdDeviation="8" />
+            <filter id="ribbonBloom" x="-6%" y="-40%" width="112%" height="180%">
+              <feGaussianBlur stdDeviation="10" />
             </filter>
           </defs>
 
-          {/* Ambient soft body */}
+          {/* Soft under-wave — depth behind the crest */}
           <path
             className="ribbon-path-soft"
             filter="url(#ribbonSoft)"
-            d="M-40 420
-               C 160 220, 280 560, 480 380
-               S 760 160, 980 340
-               S 1240 560, 1520 300
-               L 1520 520
-               C 1240 700, 1080 480, 980 500
-               S 680 620, 480 540
-               S 160 380, -40 560 Z"
+            d="M-100 360
+               C 180 300, 320 420, 520 300
+               S 780 140, 980 240
+               S 1220 380, 1540 280
+               L 1540 520
+               C 1220 580, 1080 460, 980 480
+               S 700 560, 520 500
+               S 200 420, -100 540 Z"
             fill="url(#ribbonFill)"
-            opacity="0.55"
+            opacity="0.5"
           />
 
-          {/* Primary flowing ribbon */}
+          {/* Main ribbon — crest peaks under the console */}
           <path
             className="ribbon-path"
-            d="M-60 390
-               C 140 180, 300 540, 520 300
-               S 820 120, 1040 310
-               S 1280 540, 1540 260
-               L 1540 360
-               C 1280 620, 1160 420, 1040 400
-               S 740 280, 520 400
-               S 200 300, -60 490 Z"
+            d="M-100 340
+               C 160 300, 300 400, 480 280
+               C 640 180, 720 110, 860 150
+               C 980 182, 1080 250, 1220 230
+               C 1360 210, 1460 180, 1540 200
+               L 1540 340
+               C 1460 360, 1360 380, 1220 370
+               C 1080 360, 980 320, 860 300
+               C 720 280, 640 340, 480 400
+               C 300 470, 160 420, -100 440 Z"
             fill="url(#ribbonFill)"
           />
 
-          {/* Bright edge highlight */}
           <path
             className="ribbon-path-core"
             filter="url(#ribbonBloom)"
-            d="M-60 390
-               C 140 180, 300 540, 520 300
-               S 820 120, 1040 310
-               S 1280 540, 1540 260"
+            d="M-100 340
+               C 160 300, 300 400, 480 280
+               C 640 180, 720 110, 860 150
+               C 980 182, 1080 250, 1220 230
+               C 1360 210, 1460 180, 1540 200"
             fill="none"
             stroke="url(#ribbonEdge)"
-            strokeWidth="6"
+            strokeWidth="7"
             strokeLinecap="round"
           />
 
-          {/* Secondary thin trail */}
           <path
             className="ribbon-path-trail"
-            d="M-40 480
-               C 200 300, 360 600, 600 420
-               S 900 220, 1140 400
-               S 1380 580, 1560 340"
+            d="M-100 420
+               C 200 360, 360 480, 560 360
+               C 740 250, 820 200, 980 260
+               C 1120 310, 1280 340, 1540 300"
             fill="none"
             stroke="#83F5D0"
-            strokeOpacity="0.22"
+            strokeOpacity="0.28"
             strokeWidth="2"
           />
 
@@ -105,15 +106,17 @@ export default function Ribbon() {
                 dur={`${5.2 + i * 1.1}s`}
                 begin={`${i * 1.4}s`}
                 repeatCount="indefinite"
-                path="M-40 480 C 200 300, 360 600, 600 420 S 900 220, 1140 400 S 1380 580, 1560 340"
+                path="M-100 420 C 200 360, 360 480, 560 360 C 740 250, 820 200, 980 260 C 1120 310, 1280 340, 1540 300"
               />
             </circle>
           ))}
         </svg>
 
-        <div className="ribbon-float ribbon-float-main reveal">
-          <div className="ribbon-glass">
-            <AttentionDashboard />
+        <div className="ribbon-stage">
+          <div className="ribbon-float ribbon-float-main">
+            <div className="ribbon-glass">
+              <AttentionDashboard />
+            </div>
           </div>
         </div>
       </div>
