@@ -13,7 +13,7 @@
   position: relative;
 }
 
-.app > *:not(.nx-atmosphere) {
+.app > *:not(.nx-atmosphere):not(.nav-wrap) {
   position: relative;
   z-index: 1;
 }
