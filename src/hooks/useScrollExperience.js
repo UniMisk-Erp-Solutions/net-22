@@ -283,10 +283,10 @@ function initScrollExperience() {
   if (experience) {
     const stage = document.querySelector('.exp-endpoint-stage')
     aliveWhileInView(stage, 'nx-float-alive', 'top 70%', 'bottom 15%')
-    scrub('.exp-desktop', { x: -40, opacity: 0, rotateY: 6 }, { x: 0, opacity: 1, rotateY: 0 }, '.experience-collage', 'top 90%', 'top 40%', 0.8)
-    scrub('.exp-security', { x: 40, opacity: 0, rotateY: -6 }, { x: 0, opacity: 1, rotateY: 0 }, '.experience-collage', 'top 88%', 'top 38%', 0.8)
-    scrub('.exp-floater', { y: 22, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, stagger: 0.09 }, '.exp-endpoint-stage', 'top 84%', 'top 40%', 0.75)
-    scrub('.exp-lead-card', { scale: 0.92, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, stagger: 0.08 }, '.exp-security', 'top 88%', 'top 45%', 0.75)
+    scrub('.exp-desktop', { x: -36, opacity: 0 }, { x: 0, opacity: 1 }, '.experience-collage', 'top 90%', 'top 42%', 0.8)
+    scrub('.exp-security', { x: 36, opacity: 0 }, { x: 0, opacity: 1 }, '.experience-collage', 'top 88%', 'top 40%', 0.8)
+    scrub('.exp-floater', { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 }, '.exp-endpoint-stage', 'top 84%', 'top 42%', 0.75)
+    scrub('.exp-threat-card, .exp-activity-card', { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1 }, '.exp-security', 'top 88%', 'top 48%', 0.75)
   }
 
   /* —— Numbers: play once, then stick —— */
