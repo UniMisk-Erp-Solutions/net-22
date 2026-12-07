@@ -45,7 +45,9 @@ export default function UpdatesPanel() {
             {stats.map((s) => (
               <div key={s.label} className="stat-card">
                 <div className="stat-label">{s.label}</div>
-                <div className="stat-value">{s.value}</div>
+                <div className="stat-value" data-count={s.value}>
+                  {s.value}
+                </div>
               </div>
             ))}
           </div>

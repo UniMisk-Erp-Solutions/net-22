@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function Hero() {
   return (
@@ -18,12 +19,12 @@ export default function Hero() {
           phone.
         </p>
         <div className="hero-actions">
-          <a href="#ribbon" className="btn btn-primary">
+          <Link to="/features" className="btn btn-primary">
             Explore NetworkWise <ArrowRight size={16} />
-          </a>
-          <a href="#cta" className="btn btn-secondary">
+          </Link>
+          <Link to="/admin-console" className="btn btn-secondary">
             Open Admin Console
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useScrollExperience } from '../hooks/useScrollExperience'
 import Hero from '../components/Hero'
 import Marquee from '../components/Marquee'
@@ -11,6 +12,10 @@ import FinalCTA from '../components/FinalCTA'
 
 export default function HomePage() {
   useScrollExperience()
+
+  useEffect(() => {
+    document.title = 'NetworkWise — Every workplace device. One connected command center.'
+  }, [])
 
   return (
     <>

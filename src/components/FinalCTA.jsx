@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function FinalCTA() {
   return (
@@ -17,12 +18,12 @@ export default function FinalCTA() {
         </h2>
         <p>Open the Admin Console and start with what needs attention.</p>
         <div className="final-cta-actions">
-          <a href="#ribbon" className="btn btn-primary">
+          <Link to="/features" className="btn btn-primary">
             Explore NetworkWise <ArrowRight size={16} />
-          </a>
-          <a href="#ribbon" className="btn btn-secondary">
+          </Link>
+          <Link to="/admin-console" className="btn btn-secondary">
             Open Admin Console
-          </a>
+          </Link>
         </div>
       </div>
     </section>
