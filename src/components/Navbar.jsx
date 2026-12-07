@@ -3,11 +3,11 @@ import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
 
 const links = [
-  { label: 'Overview', href: '#top', section: 'top' },
-  { label: 'Product', href: '#ribbon', section: 'ribbon' },
-  { label: 'Capabilities', href: '#capabilities', section: 'capabilities' },
-  { label: 'How it works', href: '#how', section: 'how' },
-  { label: 'Platforms', href: '#experience', section: 'experience' },
+  { label: 'Overview', href: '/#top', section: 'top' },
+  { label: 'Product', href: '/#product', section: 'product' },
+  { label: 'Capabilities', href: '/#capabilities', section: 'capabilities' },
+  { label: 'How it works', href: '/#how', section: 'how' },
+  { label: 'Platforms', href: '/#experience', section: 'experience' },
 ]
 
 export default function Navbar() {
@@ -38,7 +38,7 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const ids = ['top', 'ribbon', 'numbers', 'capabilities', 'how', 'experience', 'cta']
+    const ids = ['top', 'ribbon', 'product', 'numbers', 'capabilities', 'how', 'experience', 'cta']
     const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean)
     if (!nodes.length) return undefined
 
@@ -49,8 +49,8 @@ export default function Navbar() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
         if (visible[0]?.target?.id) {
           const id = visible[0].target.id
-          if (id === 'numbers') setActive('ribbon')
-          else if (id === 'cta') setActive('experience')
+          if (id === 'ribbon') setActive('product')
+          else if (id === 'numbers' || id === 'cta') setActive('experience')
           else setActive(id)
         }
       },
@@ -80,7 +80,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a href="#cta" className="nav-cta">
+        <a href="/#cta" className="nav-cta">
           Open Console
         </a>
         <button
@@ -118,7 +118,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a href="#cta" className="btn btn-primary" onClick={close}>
+        <a href="/#cta" className="btn btn-primary" onClick={close}>
           Open Console
         </a>
       </div>

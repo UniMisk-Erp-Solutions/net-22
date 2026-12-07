@@ -181,6 +181,12 @@ function initScrollExperience() {
     scrub('.ribbon-intro', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, ribbon, 'top 90%', 'top 60%', 0.65)
   }
 
+  /* —— Features / Product —— */
+  const product = document.querySelector('#product')
+  if (product) {
+    scrub('.features-intro', { y: 28, opacity: 0 }, { y: 0, opacity: 1 }, product, 'top 90%', 'top 58%', 0.65)
+  }
+
   /* —— Capabilities —— */
   const caps = document.querySelector('#capabilities')
   if (caps) {
@@ -336,7 +342,7 @@ function initScrollExperience() {
   }
 
   /* —— Site-wide living-network language —— */
-  ;['#ribbon', '#capabilities', '#how', '#experience'].forEach((sel) => {
+  ;['#ribbon', '#product', '#capabilities', '#how', '#experience'].forEach((sel) => {
     aliveWhileInView(document.querySelector(sel), 'nx-section-alive', 'top 88%', 'bottom 12%')
   })
   animateLinePackets('.endpoint-link:not(.endpoint-link-offline)', '.endpoint-links .nx-packet')

@@ -1,32 +1,33 @@
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 
 const columns = [
   {
     title: 'Product',
     links: [
-      { label: 'Features', href: '#product' },
-      { label: 'Endpoint management', href: '#capabilities' },
-      { label: 'Endpoint security', href: '#capabilities' },
-      { label: 'Network and gateways', href: '#capabilities' },
-      { label: 'Identity and Windows sign-in', href: '#capabilities' },
+      { label: 'Features', to: '/features' },
+      { label: 'Endpoint management', to: '/endpoint-management' },
+      { label: 'Endpoint security', to: '/endpoint-security' },
+      { label: 'Network and gateways', to: '/network-and-gateways' },
+      { label: 'Identity and Windows sign-in', to: '/identity-and-windows-sign-in' },
     ],
   },
   {
     title: 'Platforms',
     links: [
-      { label: 'Windows', href: '#platforms' },
-      { label: 'Admin Console', href: '#ribbon' },
-      { label: 'iPhone', href: '#experience' },
-      { label: 'Android', href: '#experience' },
+      { label: 'Windows', to: '/windows' },
+      { label: 'Admin Console', to: '/admin-console' },
+      { label: 'iPhone', to: '/iphone' },
+      { label: 'Android', to: '/android' },
     ],
   },
   {
     title: 'Learn',
     links: [
-      { label: 'How it works', href: '#how' },
-      { label: 'Get started', href: '#cta' },
-      { label: 'Help Center', href: '#cta' },
-      { label: 'All platforms', href: '#platforms' },
+      { label: 'How it works', to: '/how-it-works' },
+      { label: 'Get started', to: '/get-started' },
+      { label: 'Help Center', to: '/help-center' },
+      { label: 'All platforms', to: '/all-platforms' },
     ],
   },
 ]
@@ -46,7 +47,7 @@ export default function Footer() {
               <ul>
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                    <Link to={link.to}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

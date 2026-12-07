@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
+
 export default function Logo({ light = false }) {
   return (
-    <a href="#top" className={`logo ${light ? 'logo-light' : ''}`} aria-label="NetworkWise home">
+    <Link to="/" className={`logo ${light ? 'logo-light' : ''}`} aria-label="NetworkWise home">
       <span className="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
           <rect width="32" height="32" rx="9" fill="#0B211A" stroke="#83F5D0" strokeOpacity="0.4" />
@@ -11,6 +13,6 @@ export default function Logo({ light = false }) {
         </svg>
       </span>
       <span className="logo-text">NetworkWise</span>
-    </a>
+    </Link>
   )
 }
