@@ -4,24 +4,29 @@ const columns = [
   {
     title: 'Product',
     links: [
-      { label: 'Capabilities', href: '#capabilities' },
-      { label: 'Admin Console', href: '#ribbon' },
-      { label: 'How it works', href: '#how' },
+      { label: 'Features', href: '#product' },
+      { label: 'Endpoint management', href: '#capabilities' },
+      { label: 'Endpoint security', href: '#capabilities' },
+      { label: 'Network and gateways', href: '#capabilities' },
+      { label: 'Identity and Windows sign-in', href: '#capabilities' },
     ],
   },
   {
     title: 'Platforms',
     links: [
-      { label: 'Windows', href: '#experience' },
-      { label: 'Mobile app', href: '#experience' },
-      { label: 'Site Gateways', href: '#capabilities' },
+      { label: 'Windows', href: '#platforms' },
+      { label: 'Admin Console', href: '#ribbon' },
+      { label: 'iPhone', href: '#experience' },
+      { label: 'Android', href: '#experience' },
     ],
   },
   {
-    title: 'Console',
+    title: 'Learn',
     links: [
-      { label: 'Open Admin Console', href: '#cta' },
-      { label: 'Overview', href: '#ribbon' },
+      { label: 'How it works', href: '#how' },
+      { label: 'Get started', href: '#cta' },
+      { label: 'Help Center', href: '#cta' },
+      { label: 'All platforms', href: '#platforms' },
     ],
   },
 ]

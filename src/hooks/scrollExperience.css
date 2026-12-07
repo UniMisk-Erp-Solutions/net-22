@@ -197,7 +197,11 @@ a.site-nav-link,
   transition: none;
 }
 
-.nx-diagram-alive .endpoint-hub,
+.nx-diagram-alive .endpoint-hub {
+  animation: none;
+  filter: none;
+}
+
 .nx-diagram-alive .nw-topo-hub {
   animation: nxHubLock 2.8s ease-in-out infinite;
 }

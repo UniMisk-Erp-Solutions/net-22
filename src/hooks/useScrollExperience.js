@@ -125,8 +125,6 @@ function initScrollExperience() {
   /* —— Hero —— */
   const hero = document.querySelector('.hero')
   if (hero) {
-    dashLines('.hero-net-line')
-
     const heroTl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -149,19 +147,7 @@ function initScrollExperience() {
       )
       .fromTo('.hero-desc', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5 }, 0.32)
       .fromTo('.hero-actions .btn', { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.45 }, 0.4)
-      .fromTo(
-        '.hero-net-line',
-        { strokeDashoffset: (i, el) => el.getTotalLength?.() || 200 },
-        { strokeDashoffset: 0, stagger: 0.055, duration: 0.95 },
-        0.08,
-      )
-      .fromTo('.hero-net-node', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, stagger: 0.04, duration: 0.4 }, 0.4)
-      .fromTo('.hero-net-glow', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7 }, 0.25)
 
-    /* Scroll parallax layers */
-    scrub('.hero-net', { yPercent: 0 }, { yPercent: 14 }, hero, 'top top', 'bottom top', 0.55)
-    scrub('.hero-orbit', { yPercent: 0, rotate: 0 }, { yPercent: 10, rotate: 8 }, hero, 'top top', 'bottom top', 0.6)
-    scrub('.hero-spotlight', { scale: 1, opacity: 0.85 }, { scale: 1.18, opacity: 0.45 }, hero, 'top top', 'bottom top', 0.7)
     scrub('.hero-center', { y: 0 }, { y: -40 }, hero, 'top top', 'bottom top', 0.55)
 
     hero.classList.add('hero-alive')
@@ -191,7 +177,7 @@ function initScrollExperience() {
       'top 22%',
       0.9,
     )
-    /* Console stays static + sticky — no scrub / float motion */
+    /* Console stays static on the wave — no scrub / float / pin */
     scrub('.ribbon-intro', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, ribbon, 'top 90%', 'top 60%', 0.65)
   }
 
@@ -356,35 +342,6 @@ function initScrollExperience() {
   animateLinePackets('.endpoint-link:not(.endpoint-link-offline)', '.endpoint-links .nx-packet')
 }
 
-function bindHeroPointerParallax() {
-  const hero = document.querySelector('.hero')
-  if (!hero) return () => {}
-
-  const net = hero.querySelector('.hero-net')
-  const orbit = hero.querySelector('.hero-orbit')
-  // Horizontal only — vertical is owned by scroll parallax (yPercent)
-  const moveNet = net ? gsap.quickTo(net, 'x', { duration: 0.75, ease: 'power3.out' }) : null
-  const moveOrbit = orbit ? gsap.quickTo(orbit, 'x', { duration: 0.95, ease: 'power3.out' }) : null
-
-  const onPointer = (e) => {
-    const r = hero.getBoundingClientRect()
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 32
-    moveNet?.(x)
-    moveOrbit?.(x * 0.4)
-  }
-  const onLeave = () => {
-    moveNet?.(0)
-    moveOrbit?.(0)
-  }
-
-  hero.addEventListener('pointermove', onPointer)
-  hero.addEventListener('pointerleave', onLeave)
-  return () => {
-    hero.removeEventListener('pointermove', onPointer)
-    hero.removeEventListener('pointerleave', onLeave)
-  }
-}
-
 export function useScrollExperience() {
   useEffect(() => {
     if (prefersReducedMotion()) {
@@ -396,7 +353,6 @@ export function useScrollExperience() {
     const ctx = gsap.context(() => {
       initScrollExperience()
     })
-    cleanups.push(bindHeroPointerParallax())
     cleanups.push(bindStageParallax('.endpoint-canvas', 12))
     cleanups.push(bindStageParallax('.nw-topo', 10))
     cleanups.push(bindStageParallax('.experience-collage', 9))

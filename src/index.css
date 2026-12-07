@@ -1,43 +1,43 @@
 :root {
-  /* Core surfaces — cinematic dark green */
-  --bg: #050b09;
-  --bg-deep: #030706;
-  --bg-forest: #0b211a;
-  --bg-elevated: #0c1412;
-  --bg-card: #0f1816;
-  --bg-panel: #121c1a;
-  --bg-secondary: #0b211a;
+  /* Core surfaces — cinematic dark green (lifted for brightness) */
+  --bg: #081310;
+  --bg-deep: #06100d;
+  --bg-forest: #123028;
+  --bg-elevated: #12201c;
+  --bg-card: #162420;
+  --bg-panel: #1a2a26;
+  --bg-secondary: #123028;
 
   /* Primary accent — mint */
-  --accent: #83f5d0;
-  --accent-bright: #b6ffe8;
-  --accent-muted: #2f9f7c;
-  --accent-soft: #b6f5dc;
+  --accent: #8ff9d8;
+  --accent-bright: #c5fff0;
+  --accent-muted: #3bb892;
+  --accent-soft: #c0f8e4;
   --accent-ink: #031410;
-  --accent-rgb: 131, 245, 208;
+  --accent-rgb: 143, 249, 216;
 
   /* Supporting mint tones (atmosphere, status, depth) */
-  --mint: #83f5d0;
-  --mint-bright: #b6ffe8;
-  --mint-muted: #2f9f7c;
-  --mint-soft: #b6f5dc;
-  --mint-rgb: 131, 245, 208;
-  --mint-muted-rgb: 47, 159, 124;
+  --mint: #8ff9d8;
+  --mint-bright: #c5fff0;
+  --mint-muted: #3bb892;
+  --mint-soft: #c0f8e4;
+  --mint-rgb: 143, 249, 216;
+  --mint-muted-rgb: 59, 184, 146;
 
-  --emerald: #0a3d32;
-  --text: #f2f7f5;
-  --text-secondary: #a8bdb4;
-  --text-muted: #7d948b;
-  --border: rgba(var(--mint-rgb), 0.12);
-  --border-strong: rgba(var(--mint-rgb), 0.24);
+  --emerald: #0e4a3d;
+  --text: #f6faf8;
+  --text-secondary: #b7cdc4;
+  --text-muted: #8ea69c;
+  --border: rgba(var(--mint-rgb), 0.16);
+  --border-strong: rgba(var(--mint-rgb), 0.28);
   --success: var(--mint);
   --warning: #e2c07a;
   --danger: #e0a0a0;
-  --soft: rgba(var(--mint-rgb), 0.07);
-  --soft-strong: rgba(var(--mint-rgb), 0.14);
-  --mock-bg: #0a1210;
-  --mock-sidebar: #08100e;
-  --mock-panel: #0e1715;
+  --soft: rgba(var(--mint-rgb), 0.09);
+  --soft-strong: rgba(var(--mint-rgb), 0.16);
+  --mock-bg: #0e1815;
+  --mock-sidebar: #0c1512;
+  --mock-panel: #14221e;
   --radius: 16px;
   --radius-sm: 10px;
   --radius-lg: 24px;
@@ -94,12 +94,12 @@ body {
   max-width: 100vw;
   /* One continuous atmosphere — sections inherit this field */
   background:
-    radial-gradient(ellipse 100% 28% at 50% 0%, rgba(var(--mint-muted-rgb), 0.18), transparent 70%),
-    radial-gradient(ellipse 55% 22% at 82% 22%, rgba(11, 33, 26, 0.55), transparent 68%),
-    radial-gradient(ellipse 50% 20% at 12% 48%, rgba(10, 61, 50, 0.32), transparent 65%),
-    radial-gradient(ellipse 60% 24% at 70% 72%, rgba(var(--mint-muted-rgb), 0.12), transparent 70%),
-    radial-gradient(ellipse 70% 28% at 30% 92%, rgba(8, 40, 32, 0.35), transparent 72%),
-    var(--bg-deep);
+    radial-gradient(ellipse 100% 32% at 50% 0%, rgba(var(--mint-muted-rgb), 0.28), transparent 72%),
+    radial-gradient(ellipse 60% 26% at 82% 22%, rgba(18, 52, 42, 0.7), transparent 68%),
+    radial-gradient(ellipse 55% 24% at 12% 48%, rgba(16, 72, 58, 0.42), transparent 65%),
+    radial-gradient(ellipse 65% 28% at 70% 72%, rgba(var(--mint-muted-rgb), 0.2), transparent 70%),
+    radial-gradient(ellipse 75% 30% at 30% 92%, rgba(14, 56, 44, 0.45), transparent 72%),
+    linear-gradient(180deg, #0a1612 0%, var(--bg-deep) 45%, #0a1512 100%);
 }
 
 .app > main > section {

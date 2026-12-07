@@ -19,7 +19,6 @@ export default function EndpointDiagram() {
   return (
     <div className="endpoint-diagram" aria-label="Endpoint monitoring diagram">
       <div className="endpoint-canvas">
-        <div className="endpoint-glow" aria-hidden="true" />
         <div className="endpoint-rings" aria-hidden="true">
           <span />
           <span />
